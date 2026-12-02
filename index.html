@@ -227,41 +227,58 @@
     .card{padding:28px 26px}
   }
 
-  /* Computador: foto fixa à esquerda, links à direita */
+  /* Computador: mesmo formato do celular (uma coluna contínua), ocupando a tela inteira */
   @media (min-width:1024px){
-    .wrap{max-width:1240px;padding:32px 48px 48px;display:grid;
-      grid-template-columns:minmax(0,1fr) minmax(440px,540px);gap:56px;align-items:start}
-    .hero{position:sticky;top:32px;height:calc(100vh - 64px);min-height:600px;max-height:940px;margin:0;
-      border-radius:32px;border:1px solid rgba(255,170,80,.18);box-shadow:0 30px 90px -40px rgba(255,138,31,.45)}
-    .hero-photo{background-size:auto 150%;background-position:45% 62%}
+    .wrap{max-width:none;padding:0 0 64px}
+    /* Capa em tela cheia */
+    .hero{height:100vh;min-height:680px;max-height:1100px;margin:0 0 56px;border-radius:0;border:0;box-shadow:none}
+    .hero-photo{background-size:cover;background-position:46% 58%}
     .hero::after{background:
-      linear-gradient(90deg, rgba(10,8,6,.5) 0%, transparent 22%),
-      linear-gradient(180deg, rgba(10,8,6,.05) 0%, rgba(10,8,6,0) 52%, rgba(10,8,6,.85) 78%, rgba(10,8,6,.97) 100%)}
-    .hero-word{font-size:110px;left:20px;top:32px;-webkit-text-stroke:2px rgba(255,214,150,.8)}
-    .hero-info{left:48px;right:48px;bottom:48px}
-    .hero h1{font-size:clamp(44px,4.4vw,64px);letter-spacing:.1em}
-    .hero p{font-size:18px;max-width:460px}
-    .cta-links{font-size:19px;margin-top:20px}
-    .content{padding-top:4px}
-    .only-m{display:none!important}
-    .only-d{display:inline-block!important}
-    .cta-links{flex-direction:row;gap:12px}
-    .cta-links .hand.side{animation:nudge 1.4s ease-in-out infinite}
-    .card h2{font-size:28px}
-    .card p{font-size:16px}
-    .soon-head{margin-top:48px}
-  }
+      radial-gradient(ellipse 70% 60% at 50% 45%, transparent 40%, rgba(10,8,6,.55) 100%),
+      linear-gradient(180deg, rgba(10,8,6,.2) 0%, rgba(10,8,6,0) 40%, rgba(10,8,6,.8) 74%, var(--bg) 100%)}
+    .hero-word{font-size:clamp(110px,10vw,170px);left:40px;top:48px;-webkit-text-stroke:2px rgba(255,214,150,.75)}
+    .hero-info{left:0;right:0;bottom:64px;padding:0 48px}
+    .hero h1{font-size:clamp(56px,6vw,96px);letter-spacing:.12em;margin:0 0 16px}
+    .hero p{font-size:20px;max-width:620px}
+    .cta-links{font-size:21px;margin-top:26px}
+    .cta-links .hand{font-size:32px}
 
-  /* Telas muito largas */
-  @media (min-width:1440px){
-    .wrap{max-width:1360px;grid-template-columns:minmax(0,1fr) 560px;gap:72px}
+    /* Conteúdo centralizado, mais largo */
+    .content{max-width:1080px;margin:0 auto;padding:0 48px}
+    .stack{gap:28px}
+    .card{padding:40px 44px;border-radius:28px}
+    .card h2{font-size:34px}
+    .card p{font-size:17px}
+    .eyebrow{font-size:12px}
+
+    /* FORJA na horizontal: flyer à esquerda, informações à direita */
+    .forja{display:grid;grid-template-columns:minmax(0,440px) 1fr;align-items:center;padding:0}
+    .forja img{height:100%;aspect-ratio:auto;min-height:100%}
+    .forja-body{margin:0;padding:48px 52px;background:none;text-align:left}
+    .forja-meta{justify-content:flex-start}
+    .forja-body p{font-size:18px}
+    .countdown{margin:24px 0 8px}
+    .countdown b{font-size:30px}
+    .forja .btn{font-size:17px;padding:18px 24px}
+
+    /* Palestra mais larga */
+    .talk .row{align-items:center}
+    .talk .circle{width:64px;height:64px;font-size:26px}
+
+    .soon-head{margin-top:72px;font-size:16px}
+    .soon-title{font-size:72px}
+    .grid3{gap:20px}
+    .mini{min-height:200px;padding:20px 18px}
+    .mini h3{font-size:16px}
+    .mini p{font-size:13px}
+    footer{margin-top:72px}
   }
 
   /* Computador com tela baixa (notebook) */
   @media (min-width:1024px) and (max-height:760px){
-    .hero h1{font-size:44px}
-    .hero p{font-size:16px}
-    .hero-info{bottom:32px}
+    .hero h1{font-size:56px}
+    .hero p{font-size:17px}
+    .hero-info{bottom:40px}
   }
 </style>
 </head>
@@ -398,18 +415,15 @@
     const info  = document.querySelector('.hero-info');
     const word  = document.querySelector('.hero-word');
     let ticking = false;
-    const desktop = matchMedia('(min-width: 1024px)');
-    desktop.addEventListener('change', () => onScroll());
     function onScroll(){
       const y = scrollY;
       const max = document.documentElement.scrollHeight - H();
       bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-      if (desktop.matches) {
-        photo.style.transform = info.style.transform = word.style.transform = info.style.opacity = '';
-      } else if (!reduce && y < 900) {
+      const heroH = document.querySelector('.hero').offsetHeight;
+      if (!reduce && y < heroH * 1.3) {
         photo.style.transform = `translate3d(0,${y*.4}px,0) scale(${1 + y*.0005})`;
         info.style.transform  = `translate3d(0,${y*.18}px,0)`;
-        info.style.opacity    = Math.max(0, 1 - y/420);
+        info.style.opacity    = Math.max(0, 1 - y/(heroH*.6));
         word.style.transform  = `translate3d(0,${y*.25}px,0) rotate(180deg)`;
       }
       ticking = false;
