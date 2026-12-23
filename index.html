@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sandro Savegnago - Links</title>
-<meta name="description" content="Links oficiais de Sandro Savegnago: FORJA, e-books, palestras e redes sociais.">
+<meta name="description" content="Links oficiais de Sandro Savegnago: FORJA, palestras e redes sociais.">
 <meta property="og:title" content="Sandro Savegnago - Links">
 <meta property="og:image" content="lk-foto.jpg">
 <meta name="theme-color" content="#000000">
@@ -265,6 +265,24 @@
   .lk-card:nth-child(2) img { object-position: 60% 62%; }
   .lk-card:nth-child(3) img { object-position: 50% 30%; }
   .lk-card:nth-child(4) img { object-position: 60% 80%; }
+  /* card da Forja: texto à esquerda (como o da palestra), logo de lado */
+  .lk-card--forja .lk-card-arte { justify-content: flex-end; padding: 0 calc(32 * var(--u)) calc(30 * var(--u)); background: radial-gradient(ellipse 55% 85% at 76% 45%, rgba(255,120,30,.24), transparent 72%); }
+  .lk-card.lk-card--forja .lk-card-arte img { position: absolute; right: calc(20 * var(--u)); top: 50%; translate: 0 -50%; width: calc(316 * var(--u)); height: auto; aspect-ratio: 800 / 384; object-fit: cover; object-position: 50% 0; }
+  .lk-card--forja .lk-card-arte small { font-size: calc(17 * var(--u)); margin-bottom: calc(16 * var(--u)); }
+  .lk-card--forja .lk-card-arte strong { font-size: calc(46 * var(--u)); letter-spacing: 0; }
+  .lk-card--forja .lk-card-arte em { font-family: var(--fonte-nome); font-weight: 500; font-size: calc(30 * var(--u)); letter-spacing: .02em; text-transform: uppercase; color: var(--ouro); margin-top: calc(14 * var(--u)); }
+  /* card do diagnóstico: texto à esquerda, computador de lado */
+  .lk-card--diagnostico .lk-card-arte { justify-content: flex-end; padding: 0 calc(32 * var(--u)) calc(28 * var(--u)); background: radial-gradient(ellipse 55% 85% at 74% 45%, rgba(244,220,168,.2), transparent 72%); }
+  .lk-card--diagnostico svg { position: absolute; right: calc(16 * var(--u)); top: 50%; translate: 0 -50%; width: calc(292 * var(--u)); height: auto; }
+  .lk-card--diagnostico .lk-card-arte small { font-size: calc(17 * var(--u)); margin-bottom: calc(16 * var(--u)); }
+  .lk-card--diagnostico .lk-card-arte strong { font-size: calc(39 * var(--u)); letter-spacing: 0; line-height: 1.04; }
+  .lk-card--diagnostico .lk-card-arte em { font-size: calc(23 * var(--u)); letter-spacing: .03em; }
+  /* card da palestra: foto da plateia, texto embaixo para não tampar os rostos */
+  .lk-card.lk-card--palestra > img { display: block; object-position: 50% 100%; }
+  .lk-card--palestra .lk-card-arte { justify-content: flex-end; padding: 0 calc(32 * var(--u)) calc(26 * var(--u)); background: linear-gradient(to top, rgba(5,5,7,.94) 0%, rgba(5,5,7,.8) 30%, rgba(5,5,7,.25) 52%, transparent 66%); }
+  .lk-card--palestra .lk-card-arte small { font-size: calc(17 * var(--u)); margin-bottom: calc(14 * var(--u)); background: rgba(5,5,7,.6); }
+  .lk-card--palestra .lk-card-arte strong { font-size: calc(42 * var(--u)); letter-spacing: 0; white-space: nowrap; }
+  .lk-card--palestra .lk-card-arte em { margin-top: calc(8 * var(--u)); }
 
   /* ---------- bio ---------- */
   .lk-bio { position: relative; padding-top: calc(40 * var(--u)); }
@@ -384,19 +402,38 @@
   </header>
 
   <nav class="lk-cards" aria-label="Links">
+    <!-- DIAGNÓSTICO: abre o WhatsApp; se virar formulário, trocar o href -->
+    <a class="lk-card lk-card--diagnostico" href="https://wa.me/5516991942163?text=Ol%C3%A1%20Sandro!%20Quero%20concorrer%20a%20um%20diagn%C3%B3stico" target="_blank" rel="noopener">
+      <span class="lk-card-arte">
+        <svg viewBox="0 0 320 216" aria-hidden="true">
+          <defs>
+            <linearGradient id="pc-tela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3020"/><stop offset=".55" stop-color="#17140f"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>
+            <linearGradient id="pc-ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9be"/><stop offset="1" stop-color="#b98d4a"/></linearGradient>
+            <linearGradient id="pc-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9dc"/><stop offset=".35" stop-color="#8d8d93"/><stop offset="1" stop-color="#3b3b40"/></linearGradient>
+            <clipPath id="pc-corte"><rect x="41" y="13" width="238" height="154" rx="4"/></clipPath>
+          </defs>
+          <rect x="32" y="4" width="256" height="176" rx="11" fill="#050506" stroke="#8d8d93" stroke-width="1.6"/>
+          <g clip-path="url(#pc-corte)">
+            <rect x="41" y="13" width="238" height="154" fill="url(#pc-tela)"/>
+            <g fill="#f4dca8" fill-opacity=".06" stroke="#f4dca8" stroke-opacity=".28"><rect x="51" y="23" width="82" height="66" rx="6"/><rect x="141" y="23" width="128" height="66" rx="6"/><rect x="51" y="97" width="218" height="60" rx="6"/></g>
+            <g fill="none" stroke-width="7" stroke-linecap="round"><circle cx="92" cy="56" r="22" stroke="#f4dca8" stroke-opacity=".16"/><circle cx="92" cy="56" r="22" stroke="url(#pc-ouro)" pathLength="100" stroke-dasharray="72 100" transform="rotate(-90 92 56)"/></g>
+            <path d="M84 56.500l5.500 5.500 10.500-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="none" stroke="#f4dca8" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M151 38l3 3 6-6.500M151 56l3 3 6-6.500M151 74l3 3 6-6.500"/></g>
+            <g stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"><path d="M171 38h84M171 56h62M171 74h74"/></g>
+            <g fill="url(#pc-ouro)"><rect x="66" y="138" width="20" height="13" rx="2" opacity=".45"/><rect x="100" y="132" width="20" height="19" rx="2" opacity=".55"/><rect x="134" y="135" width="20" height="16" rx="2" opacity=".65"/><rect x="168" y="125" width="20" height="26" rx="2" opacity=".78"/><rect x="202" y="119" width="20" height="32" rx="2" opacity=".9"/><rect x="236" y="111" width="20" height="40" rx="2"/></g>
+            <path d="M66 129l44-9 34 3 34-10 34-5 28-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <path d="M6 184h308l-7 12q-2 4-8 4H21q-6 0-8-4z" fill="url(#pc-base)"/><rect x="134" y="184" width="52" height="5" rx="2.500" fill="#3b3b40"/>
+        </svg>
+        <small>Reunião online</small><strong>Concorra<br>a um<br>diagnóstico</strong><em>Uma call com o Sandro</em>
+      </span>
+    </a>
     <a class="lk-card lk-card--forja" href="https://forja-sandro-savegnago.vercel.app/" target="_blank" rel="noopener">
-      <span class="lk-card-arte"><small>Imersão</small><strong>A Forja</strong><em>12/12 · Ribeirão Preto</em></span>
+      <span class="lk-card-arte"><img src="lk-forja-logo.webp" alt=""><small>Para empresários</small><strong>Participe<br>da Forja</strong><em>Lista de espera</em></span>
     </a>
-    <!-- AULA DE SEXTA: nome e link ainda vão ser definidos; trocar o "#" e tirar o onclick quando tiver -->
-    <a class="lk-card lk-card--aula" href="#" onclick="return false" aria-disabled="true">
-      <span class="lk-card-arte"><small>Toda sexta · 19h30</small><strong>Aula ao vivo</strong><em>Toda sexta-feira, às 19h30 (noite)</em></span>
-    </a>
-    <a class="lk-card lk-card--palestra" href="https://wa.me/5511916001977?text=Ol%C3%A1%20Sandro!%20Quero%20contratar%20uma%20palestra" target="_blank" rel="noopener">
+    <a class="lk-card lk-card--palestra" href="https://wa.me/5516991942163?text=Ol%C3%A1%20Sandro!%20Quero%20contratar%20uma%20palestra" target="_blank" rel="noopener">
+      <img src="lk-card-palestra.jpg" alt="">
       <span class="lk-card-arte"><small>Para empresas e eventos</small><strong>Contrate uma palestra</strong><em>Leve o Sandro para o seu evento</em></span>
-    </a>
-    <!-- LINK DA COMUNIDADE: trocar o "#" pelo link do grupo -->
-    <a class="lk-card lk-card--comunidade" href="#" onclick="return false" aria-disabled="true">
-      <span class="lk-card-arte"><small>Gratuito · Em breve</small><strong>Comunidade<br>de empresários</strong><em>Para donos de empresa crescerem juntos</em></span>
     </a>
   </nav>
 
